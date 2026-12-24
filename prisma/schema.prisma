@@ -12,6 +12,8 @@ model User {
   name         String
   email        String    @unique
   passwordHash String
+  mobile       String?
+  role         String    @default("CUSTOMER")
   createdAt    DateTime  @default(now())
   likes        Like[]
   comments     Comment[]

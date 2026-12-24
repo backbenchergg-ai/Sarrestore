@@ -14,7 +14,14 @@ near-black backgrounds, glassmorphism cards and violet/cyan neon accents.
 - **Cart & checkout** — persistent local cart with a badge in the navbar, free shipping
   over ₹2,999, and server-side price calculation at checkout (client prices are never trusted).
 - **Real authentication** — email + password with bcrypt hashing, JWT sessions in
-  httpOnly cookies (jose), protected `/orders` route via proxy middleware.
+  httpOnly cookies (jose), protected `/orders` route via middleware.
+- **Mobile-required signup** — every customer must provide a valid mobile number
+  (10–13 digits) at sign-up; it is validated on the client and re-validated on the server.
+- **Admin user details** — the admin account sees a dedicated `/admin` dashboard with
+  every customer's name, email, mobile, role, join date, orders and total spend, plus
+  order history and store stats. Guests are redirected and non-admins get a 404.
+- **No demo accounts** — there are no demo/preview users anywhere; everyone registers
+  with their own details and logs in through the normal login form.
 - **Order history** — every placed order with items, quantities and totals.
 
 ## Tech stack
@@ -34,16 +41,16 @@ db/                 SQLite database lives here at runtime (created by prisma db 
 render.yaml         Render blueprint for one-click deployment
 ```
 
-## Demo accounts
+## Accounts
 
-All demo users share the password **`demo1234`**:
+There are **no demo accounts**. Every visitor creates their own account via
+**Sign up** (name, email, mobile number — required, password) and then logs in
+through the normal login form.
 
-| Name         | Email               |
-| ------------ | ------------------- |
-| Priya Sharma | priya@example.com   |
-| Ananya Iyer  | ananya@example.com  |
-| Meera Nair   | meera@example.com   |
-| Test User    | test@sarre.com      |
+The admin user is seeded from `ADMIN_EMAIL` / `ADMIN_PASSWORD` (default
+`tanmaykundu439@gmail.com`). The admin logs in through the same normal login
+form and, once signed in, can open `/admin` to view customer details, orders
+and store statistics. Non-admin users cannot see that page.
 
 ## Run locally
 
@@ -51,7 +58,7 @@ All demo users share the password **`demo1234`**:
 npm install
 cp .env.example .env        # then adjust DATABASE_URL / JWT_SECRET
 npx prisma db push          # create the SQLite database
-npm run seed                # load the 12 sarees + demo users
+npm run seed                # load the 12 sarees + the admin account
 npm run dev                 # http://localhost:3000
 ```
 

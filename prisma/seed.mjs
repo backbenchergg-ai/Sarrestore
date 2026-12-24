@@ -7,11 +7,14 @@ import path from "node:path";
 const here = path.dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(readFileSync(path.join(here, "seed-data.json"), "utf8"));
 
+// Admin credentials — change via env vars when seeding for production.
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "tanmaykundu439@gmail.com").toLowerCase();
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "2";
+const ADMIN_NAME = process.env.ADMIN_NAME || "Tanmoy Kundu";
+
 const prisma = new PrismaClient();
 
 async function main() {
-  const passwordHash = await bcrypt.hash("demo1234", 10);
-
   for (const p of data.products) {
     const row = {
       id: p.id,
@@ -33,23 +36,20 @@ async function main() {
     });
   }
 
-  for (const u of data.users) {
-    const row = {
-      id: u.id,
-      name: u.name,
-      email: u.email,
-      passwordHash,
-    };
-    await prisma.user.upsert({
-      where: { email: u.email },
-      update: { name: u.name, passwordHash },
-      create: row,
-    });
-  }
+  await prisma.user.upsert({
+    where: { email: ADMIN_EMAIL },
+    update: { name: ADMIN_NAME, role: "ADMIN", passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10) },
+    create: {
+      name: ADMIN_NAME,
+      email: ADMIN_EMAIL,
+      passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10),
+      role: "ADMIN",
+    },
+  });
 
   const products = await prisma.product.count();
   const users = await prisma.user.count();
-  console.log(`Seed complete: ${products} products, ${users} users (demo password: demo1234)`);
+  console.log(`Seed complete: ${products} products, ${users} user (admin: ${ADMIN_EMAIL})`);
 }
 
 main()
