@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Semantic theme tokens — resolved from CSS vars set on :root (light) / html.dark */
+  --color-heading: var(--c-heading);
+  --color-fg: var(--c-fg);
+  --color-soft: var(--c-soft);
+  --color-muted: var(--c-muted);
+  --color-faint: var(--c-faint);
+  --color-line: var(--c-line);
+  --color-nav: var(--c-nav);
+  --color-veil: var(--c-veil);
+  --color-panel: var(--c-panel);
+  --color-accent: var(--c-accent);
+  --color-accent-2: var(--c-accent-2);
+  --color-goldtext: var(--c-gold);
+  --color-pos: var(--c-pos);
+  --color-neg: var(--c-neg);
+}
+
+/* ---------- Light theme (default) ---------- */
+:root {
+  color-scheme: light;
+
+  --c-heading: #1c1426;
+  --c-fg: #241b31;
+  --c-soft: #4d4459;
+  --c-muted: #6f6680;
+  --c-faint: #948ba3;
+  --c-line: rgba(28, 20, 38, 0.14);
+  --c-nav: rgba(247, 243, 236, 0.82);
+  --c-veil: rgba(28, 20, 38, 0.06);
+  --c-panel: rgba(255, 255, 255, 0.6);
+  --c-accent: #6d28d9;
+  --c-accent-2: #0e7490;
+  --c-gold: #b45309;
+  --c-pos: #047857;
+  --c-neg: #be123c;
+  --c-focus: rgba(109, 40, 217, 0.55);
+
+  --bg-base: #f7f3ec;
+  --bg-glow-1: rgba(139, 92, 246, 0.12);
+  --bg-glow-2: rgba(14, 116, 144, 0.07);
+
+  --glass-bg: rgba(255, 255, 255, 0.62);
+  --glass-line: rgba(28, 20, 38, 0.1);
+
+  --ghost-line: rgba(28, 20, 38, 0.18);
+  --ghost-bg: rgba(255, 255, 255, 0.5);
+  --ghost-line-hover: rgba(14, 116, 144, 0.5);
+  --ghost-bg-hover: rgba(14, 116, 144, 0.07);
+
+  --grad-1: #5b21b6;
+  --grad-2: #7c3aed;
+  --grad-3: #0e7490;
+}
+
+/* ---------- Dark theme (toggle) ---------- */
+html.dark {
+  color-scheme: dark;
+
+  --c-heading: #ffffff;
+  --c-fg: #f4f4f5;
+  --c-soft: #d4d4d8;
+  --c-muted: #a1a1aa;
+  --c-faint: #71717a;
+  --c-line: rgba(255, 255, 255, 0.1);
+  --c-nav: rgba(0, 0, 0, 0.6);
+  --c-veil: rgba(0, 0, 0, 0.4);
+  --c-panel: rgba(255, 255, 255, 0.03);
+  --c-accent: #d8b4fe;
+  --c-accent-2: #67e8f9;
+  --c-gold: #fcd34d;
+  --c-pos: #6ee7b7;
+  --c-neg: #fb7185;
+  --c-focus: rgba(139, 92, 246, 0.55);
+
+  --bg-base: #07070d;
+  --bg-glow-1: rgba(139, 92, 246, 0.16);
+  --bg-glow-2: rgba(34, 211, 238, 0.09);
+
+  --glass-bg: rgba(255, 255, 255, 0.045);
+  --glass-line: rgba(255, 255, 255, 0.09);
+
+  --ghost-line: rgba(255, 255, 255, 0.16);
+  --ghost-bg: rgba(255, 255, 255, 0.04);
+  --ghost-line-hover: rgba(34, 211, 238, 0.5);
+  --ghost-bg-hover: rgba(34, 211, 238, 0.08);
+
+  --grad-1: #c4b5fd;
+  --grad-2: #8b5cf6;
+  --grad-3: #22d3ee;
+}
+
+body {
+  background:
+    radial-gradient(1100px 560px at 82% -8%, var(--bg-glow-1), transparent 60%),
+    radial-gradient(900px 500px at 4% 12%, var(--bg-glow-2), transparent 55%),
+    var(--bg-base);
+  color: var(--c-fg);
+}
+
+::selection {
+  background: rgba(139, 92, 246, 0.4);
+}
+
+.font-display {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+}
+
+.glass {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+input.glass:focus,
+textarea.glass:focus {
+  border-color: var(--c-focus);
+}
+
+.text-gradient {
+  background-image: linear-gradient(92deg, var(--grad-1) 0%, var(--grad-2) 45%, var(--grad-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fixed light gradient for text sitting on the always-dark hero overlay */
+.text-gradient-hero {
+  background-image: linear-gradient(92deg, #c4b5fd 0%, #8b5cf6 45%, #22d3ee 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-neon {
+  background: linear-gradient(92deg, #8b5cf6, #6d28d9 55%, #0891b2);
+  box-shadow: 0 8px 30px rgba(139, 92, 246, 0.35);
+}
+
+.btn-neon:hover {
+  box-shadow: 0 10px 42px rgba(139, 92, 246, 0.55);
+}
+
+.btn-ghost {
+  border: 1px solid var(--ghost-line);
+  background: var(--ghost-bg);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ghost-line-hover);
+  background: var(--ghost-bg-hover);
+}
+
+/* Ghost button variant for use on the always-dark hero image overlay */
+.btn-hero-ghost {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn-hero-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 32s linear infinite;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.6s ease both;
+}
