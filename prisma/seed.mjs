@@ -11,6 +11,7 @@ const data = JSON.parse(readFileSync(path.join(here, "seed-data.json"), "utf8"))
 const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || "tanmaykundu439@gmail.com").toLowerCase();
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "2";
 const ADMIN_NAME = process.env.ADMIN_NAME || "Tanmoy Kundu";
+const ADMIN_MOBILE = process.env.ADMIN_MOBILE || "9000000000";
 
 const prisma = new PrismaClient();
 
@@ -38,12 +39,13 @@ async function main() {
 
   await prisma.user.upsert({
     where: { email: ADMIN_EMAIL },
-    update: { name: ADMIN_NAME, role: "ADMIN", passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10) },
+    update: { name: ADMIN_NAME, role: "ADMIN", passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10), mobile: ADMIN_MOBILE },
     create: {
       name: ADMIN_NAME,
       email: ADMIN_EMAIL,
       passwordHash: await bcrypt.hash(ADMIN_PASSWORD, 10),
       role: "ADMIN",
+      mobile: ADMIN_MOBILE,
     },
   });
 
